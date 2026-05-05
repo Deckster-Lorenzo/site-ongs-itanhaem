@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONGs de Itanhaém</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #e0f7fa, #e8f5e9);
+            margin: 0;
+        }
+
+        header {
+            background-color: #2ecc71;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 20px auto;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            display: block;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 1000px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .ong {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .ong:hover {
+            transform: scale(1.02);
+        }
+
+        .ong img {
+            width: 100%;
+            height: 150px;
+            object-fit: contain;
+            background-color: #f8f8f8;
+            border-radius: 15px 15px 0 0;
+        }
+
+        button {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+            margin-right: 5px;
+        }
+
+        button:hover {
+            background-color: #1e8449;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>ONGs de Itanhaém</h1>
+    <p>Ajude quem precisa ❤️</p>
+</header>
+
+<input 
+    type="text" 
+    id="pesquisa" 
+    placeholder="Buscar ONG..." 
+    onkeyup="filtrarONGs()"
+>
+
+<div class="container">
+
+    <!-- ONG 1 -->
+    <div class="ong">
+        <img src="https://i.ytimg.com/vi/OlNKFzD2AFA/maxresdefault.jpg">
+        <h2>Projeto Criança Amada</h2>
+        <p>Ajuda crianças em situação de vulnerabilidade.</p>
+        <button onclick="window.open('https://wa.me/13996141955')">Contato</button>
+        <button onclick="window.open('https://projetocriancaamada.com.br')">Saiba mais</button>
+    </div>
+
+    <!-- ONG 2 -->
+    <div class="ong">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.rcffIflbOy2T45xIwEBAugHaHa?rs=1&pid=ImgDetMain&o=7&rm=3">
+        <h2>Instituto Gremar</h2>
+        <p>Atua na preservação do meio ambiente e resgate de animais.</p>
+        <button onclick="window.open('https://wa.me/13997114120')">Contato</button>
+        <button onclick="window.open('https://gremar.org.br')">Saiba mais</button>
+    </div>
+
+    <!-- ONG 3 -->
+    <div class="ong">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.GEUAT-XHruSW3YRUi8AVPwHaHa?rs=1&pid=ImgDetMain&o=7&rm=3">
+        <h2>Associação Beneficente Amparo e Solidariedade</h2>
+        <p>Apoio a famílias em situação de vulnerabilidade social.</p>
+        <button onclick="window.open('https://wa.me/1334261080')">Contato</button>
+        <button onclick="window.open('https://br.todosnegocios.com/pt/associa%C3%A7%C3%A3o-beneficente-amparo-e-13-3426-1080')">Saiba mais</button>
+    </div>
+
+    <!-- ONG 4 -->
+    <div class="ong">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.KtBbmA-gygJuaxml7xYKRgHaHa?rs=1&pid=ImgDetMain&o=7&rm=3">
+        <h2>Círculo de Amigos do Menor Patrulheiro</h2>
+        <p>Capacitação de jovens para o mercado de trabalho.</p>
+        <button onclick="window.open('https://wa.me/1334277163')">Contato</button>
+        <button onclick="window.open('https://br.todosnegocios.com/pt/c%C3%ADrculo-de-amigos-do-menor-patrulheiro_15j-13-3427-7163')">Saiba mais</button>
+    </div>
+
+    <!-- ONG 5 -->
+    <div class="ong">
+        <img src="logoViverBem.png">
+        <h2>Grupo Viver Bem</h2>
+        <p>Promoção do bem-estar de idosos com atividades sociais.</p>
+        <button onclick="window.open('https://wa.me/13974116226')">Contato</button>
+        <button onclick="window.open('https://www2.itanhaem.sp.gov.br/viver-bem-terceira-idade')">Saiba mais</button>
+    </div>
+
+</div>
+
+<script>
+function filtrarONGs() {
+    let input = document.getElementById("pesquisa").value.toLowerCase();
+    let ongs = document.getElementsByClassName("ong");
+
+    for (let i = 0; i < ongs.length; i++) {
+        let texto = ongs[i].innerText.toLowerCase();
+
+        if (texto.includes(input)) {
+            ongs[i].style.display = "block";
+        } else {
+            ongs[i].style.display = "none";
+        }
+    }
+}
+</script>
+
+</body>
+</html>
